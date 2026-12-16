@@ -5,115 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Degree Adverbs Challenge</title>
 <style>
-:root{--blue:#397da5;--light-blue:#e5f1f8;--yellow:#f7e9bc;--pink:#f5dede;--dark:#34495e}
+:root{--blue:#397da5;--pale:#eaf3f8;--yellow:#f8edc9;--pink:#f6e1e1;--ink:#34495e;--green:#e7f4e9}
 *{box-sizing:border-box}
-body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#f7f9fc;color:var(--dark)}
-.container{max-width:850px;margin:auto;background:white;padding:25px;border-radius:18px;box-shadow:0 4px 18px #00000012}
-h1{text-align:center;color:var(--blue);font-size:30px;margin-bottom:5px}
-.subtitle{text-align:center;color:#777;margin-bottom:25px}
-.mission{background:var(--light-blue);padding:15px;border-radius:12px;margin-bottom:20px}
-.mission h2{margin:0 0 8px;color:var(--blue);font-size:20px}
-.instructions{font-size:16px;margin:5px 0}
-.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:15px 0 20px}
-.scale div{padding:10px 3px;text-align:center;border-radius:8px;font-weight:bold;font-size:13px}
-.scale div:nth-child(-n+2){background:var(--light-blue)}
+html,body{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif;color:var(--ink);background:#f7f9fc}
+body{padding:clamp(8px,2vw,18px)}
+.app{width:100%;max-width:900px;margin:0 auto;background:#fff;border-radius:16px;padding:clamp(12px,2.5vw,24px);box-shadow:0 3px 14px #00000012}
+header{text-align:center;margin-bottom:16px}
+h1{font-size:clamp(21px,4vw,30px);color:var(--blue);margin:0 0 4px}
+.subtitle{font-size:clamp(12px,2vw,15px);color:#718096;margin:0}
+.progress{display:flex;gap:8px;margin:16px 0}
+.progress span{height:6px;flex:1;border-radius:8px;background:#e6ebef}
+.progress span.active{background:var(--blue)}
+.mission{background:var(--pale);padding:12px 15px;border-radius:11px;margin-bottom:14px}
+.mission h2{font-size:clamp(16px,2.8vw,20px);color:var(--blue);margin:0 0 6px}
+.instructions{font-size:clamp(13px,2vw,15px);line-height:1.4;margin:0}
+.screen{display:none}.screen.active{display:block}
+.direction{display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#77818b;margin:10px 0 6px}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.scale div{padding:8px 2px;text-align:center;border-radius:7px;font-size:12px;font-weight:bold}
+.scale div:nth-child(-n+2){background:var(--pale)}
 .scale div:nth-child(n+3):nth-child(-n+4){background:var(--yellow)}
 .scale div:nth-child(n+5){background:var(--pink)}
-.direction{display:flex;justify-content:space-between;font-weight:bold;font-size:12px;color:#777;margin-bottom:8px}
-.cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:15px 0 25px}
-.card{background:white;border:2px solid var(--blue);border-radius:10px;padding:12px 15px;font-weight:bold;color:var(--blue);cursor:grab;text-align:center;user-select:none;transition:.2s}
-.card:hover,.card.selected{background:var(--blue);color:white}
-.card:active{cursor:grabbing}
-.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.slot{min-height:85px;border:2px dashed #b6c8d4;border-radius:10px;background:#fafcfe;padding:7px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;text-align:center}
-.slot .number{color:#999;font-size:12px;font-weight:bold}
-.slot .card{width:100%;padding:8px 3px;font-size:11px;cursor:pointer}
-.slot.correct{border-color:#54a879;background:#eff9f1}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 15px;min-height:42px}
+.card{border:2px solid var(--blue);border-radius:9px;padding:9px 11px;background:white;color:var(--blue);font-size:clamp(11px,1.8vw,14px);font-weight:bold;text-align:center;cursor:grab;user-select:none;touch-action:manipulation}
+.card.selected,.card:hover{background:var(--blue);color:white}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slot{min-width:0;min-height:76px;border:2px dashed #b6c8d4;border-radius:9px;background:#fafcfe;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;cursor:pointer}
+.slot .number{font-size:10px;color:#89939c;font-weight:bold}
+.slot .card{width:100%;padding:7px 2px;font-size:clamp(9px,1.45vw,12px);overflow-wrap:anywhere;cursor:pointer}
+.slot.correct{border-color:#55a879;background:var(--green)}
 .slot.wrong{border-color:#d66b6b;background:#fff1f1}
-button{border:none;border-radius:9px;padding:12px 20px;font-size:15px;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0;background:var(--blue);color:white}
-button:hover{opacity:.85}
-.secondary{background:#e9edf1;color:#34495e}
-.feedback{text-align:center;font-weight:bold;margin:15px 0;min-height:25px}
-.special{margin-top:35px;padding-top:20px;border-top:2px solid #e8edf2}
-.question{background:#fafbfc;border:1px solid #e0e6eb;border-radius:10px;padding:15px;margin:12px 0}
-.question select{display:block;width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid #b6c8d4;font-size:15px;background:white}
-@media(max-width:600px){body{padding:8px}.container{padding:14px}h1{font-size:24px}.scale{gap:3px}.scale div{font-size:10px;padding:8px 1px}.slots{grid-template-columns:repeat(3,1fr)}.slot{min-height:75px}.card{font-size:12px;padding:10px}}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+button{border:0;border-radius:9px;padding:11px 18px;font-size:14px;font-weight:bold;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e9edf1;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{text-align:center;font-weight:bold;font-size:14px;min-height:20px;margin:12px 0 0}
+.question{background:#fafbfc;border:1px solid #e0e6eb;border-radius:10px;padding:12px;margin:10px 0}
+.question strong{font-size:14px}
+.question select{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #b6c8d4;border-radius:8px;background:white;font-size:14px}
+.tip{font-size:12px;color:#74808a;text-align:center;margin-top:10px}
+@media(max-width:520px){
+ body{padding:6px}.app{padding:12px;border-radius:12px}
+ .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .slot{min-height:66px}
+ .scale div{font-size:10px}
+}
 </style>
 </head>
 <body>
-<div class="container">
+<main class="app">
+<header>
 <h1>DEGREE ADVERBS</h1>
 <p class="subtitle">The Intensity Challenge!</p>
-<section class="mission">
+</header>
+<div class="progress" aria-label="Progress"><span id="bar1" class="active"></span><span id="bar2"></span></div>
+
+<section class="screen active" id="mission1">
+<div class="mission">
 <h2>MISSION 1 – Put them in order!</h2>
-<p class="instructions">Put the expressions in order, from the weakest to the strongest.<br>Drag the cards into the boxes or click a card and then a box.</p>
-</section>
-<div class="direction"><span>WEAK –</span><span>STRONG +++</span></div>
+<p class="instructions">Put the expressions in order, from the weakest to the strongest. Drag the cards into the boxes, or tap a card and then a box.</p>
+</div>
+<div class="direction"><span>WEAK −</span><span>STRONG +++</span></div>
 <div class="scale"><div>−</div><div>−</div><div>+</div><div>++</div><div>+++</div><div>+++</div></div>
 <div class="cards" id="cards"></div>
 <div class="slots" id="slots"></div>
-<div style="text-align:center">
+<div class="actions">
 <button onclick="checkOrder()">CHECK MY ANSWERS</button>
 <button class="secondary" onclick="resetGame()">TRY AGAIN</button>
+<button id="nextButton" onclick="showMission2()" disabled>NEXT →</button>
 </div>
-<div class="feedback" id="feedback"></div>
-<section class="special">
-<div class="mission"><h2>MISSION 2 – Special expressions!</h2><p class="instructions">Match each expression with its meaning.</p></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<p class="tip">Complete the order correctly to unlock Mission 2.</p>
+</section>
+
+<section class="screen" id="mission2">
+<div class="mission">
+<h2>MISSION 2 – Special expressions!</h2>
+<p class="instructions">Choose the correct meaning for each expression.</p>
+</div>
 <div class="question"><strong>1. NOT ... ENOUGH</strong>
 <select id="q1"><option value="">Choose the correct meaning</option><option value="a">More than necessary</option><option value="b">Not sufficient</option><option value="c">Extremely</option></select></div>
 <div class="question"><strong>2. BY FAR</strong>
 <select id="q2"><option value="">Choose the correct meaning</option><option value="a">Not sufficient</option><option value="b">A little</option><option value="c">Emphasises a comparison or a superlative</option></select></div>
-<div style="text-align:center"><button onclick="checkSpecial()">CHECK</button></div>
-<div class="feedback" id="specialFeedback"></div>
-</section>
+<div class="actions">
+<button onclick="checkSpecial()">CHECK MY ANSWERS</button>
+<button class="secondary" onclick="showMission1()">← BACK</button>
+<button id="finishButton" onclick="finish()" disabled>FINISH</button>
 </div>
+<div class="feedback" id="specialFeedback" aria-live="polite"></div>
+</section>
+</main>
+
 <script>
 const expressions=["A LITTLE","QUITE / RATHER","VERY / REALLY","SO","TOO","ABSOLUTELY"];
 const correctOrder=[...expressions];
-let selected=null,placed=Array(6).fill(null);
+let selected=null,placed=Array(6).fill(null),specialCorrect=false;
 const cardsArea=document.getElementById("cards"),slotsArea=document.getElementById("slots");
-function shuffle(array){let a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function render(){
  cardsArea.innerHTML="";slotsArea.innerHTML="";
- shuffle(expressions.filter(x=>!placed.includes(x))).forEach(word=>cardsArea.appendChild(createCard(word)));
+ shuffle(expressions.filter(x=>!placed.includes(x))).forEach(w=>cardsArea.appendChild(makeCard(w)));
  for(let i=0;i<6;i++){
   const slot=document.createElement("div");slot.className="slot";slot.dataset.index=i;
-  const number=document.createElement("span");number.className="number";number.textContent="POSITION "+(i+1);slot.appendChild(number);
-  if(placed[i])slot.appendChild(createCard(placed[i]));
-  slot.onclick=()=>{if(selected){moveCard(selected,i)}else if(placed[i]){selected=placed[i];render()}};
+  const n=document.createElement("span");n.className="number";n.textContent="POSITION "+(i+1);slot.appendChild(n);
+  if(placed[i])slot.appendChild(makeCard(placed[i]));
+  slot.onclick=()=>{if(selected)moveCard(selected,i);else if(placed[i]){selected=placed[i];render()}};
   slot.ondragover=e=>e.preventDefault();
-  slot.ondrop=e=>{e.preventDefault();const word=e.dataTransfer.getData("text/plain");if(word)moveCard(word,i)};
+  slot.ondrop=e=>{e.preventDefault();const w=e.dataTransfer.getData("text/plain");if(w)moveCard(w,i)};
   slotsArea.appendChild(slot);
  }
 }
-function createCard(word){
- const card=document.createElement("div");card.className="card";card.textContent=word;
- if(selected===word)card.classList.add("selected");
- card.draggable=true;
- card.onclick=e=>{e.stopPropagation();selected=selected===word?null:word;render()};
- card.ondragstart=e=>e.dataTransfer.setData("text/plain",word);
- return card;
+function makeCard(word){
+ const c=document.createElement("div");c.className="card";c.textContent=word;c.draggable=true;
+ if(selected===word)c.classList.add("selected");
+ c.onclick=e=>{e.stopPropagation();selected=selected===word?null:word;render()};
+ c.ondragstart=e=>e.dataTransfer.setData("text/plain",word);
+ return c;
 }
 function moveCard(word,index){
- const oldIndex=placed.indexOf(word),previous=placed[index];
- if(oldIndex!==-1)placed[oldIndex]=previous;
+ const old=placed.indexOf(word),previous=placed[index];
+ if(old!==-1)placed[old]=previous;
  placed[index]=word;selected=null;
- document.getElementById("feedback").textContent="";render();
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextButton").disabled=true;
+ render();
 }
 function checkOrder(){
- const slots=document.querySelectorAll(".slot");let score=0;
- slots.forEach((slot,i)=>{slot.classList.remove("correct","wrong");if(placed[i]===correctOrder[i]){score++;slot.classList.add("correct")}else slot.classList.add("wrong")});
- const feedback=document.getElementById("feedback");
- feedback.textContent=score===6?"Excellent! Perfect order! 6/6 🎉":"You got "+score+"/6. Try again!";
- feedback.style.color=score===6?"#26834e":"#bd6868";
+ let score=0;const slots=document.querySelectorAll(".slot");
+ slots.forEach((s,i)=>{s.classList.remove("correct","wrong");if(placed[i]===correctOrder[i]){score++;s.classList.add("correct")}else s.classList.add("wrong")});
+ const ok=score===6;
+ const f=document.getElementById("feedback");
+ f.textContent=ok?"Excellent! Perfect order! 6/6 🎉":"You got "+score+"/6. Try again!";
+ f.style.color=ok?"#26834e":"#bd6868";
+ document.getElementById("nextButton").disabled=!ok;
 }
-function resetGame(){placed=Array(6).fill(null);selected=null;document.getElementById("feedback").textContent="";render()}
+function resetGame(){placed=Array(6).fill(null);selected=null;document.getElementById("feedback").textContent="";document.getElementById("nextButton").disabled=true;render()}
+function showMission2(){document.getElementById("mission1").classList.remove("active");document.getElementById("mission2").classList.add("active");document.getElementById("bar2").classList.add("active")}
+function showMission1(){document.getElementById("mission2").classList.remove("active");document.getElementById("mission1").classList.add("active")}
 function checkSpecial(){
- const score=(document.getElementById("q1").value==="b"?1:0)+(document.getElementById("q2").value==="c"?1:0);
- const feedback=document.getElementById("specialFeedback");
- feedback.textContent=score===2?"Excellent! 2/2 – Well done!":"You got "+score+"/2. Have another go!";
- feedback.style.color=score===2?"#26834e":"#bd6868";
+ const q1=document.getElementById("q1").value,q2=document.getElementById("q2").value;
+ const score=(q1==="b"?1:0)+(q2==="c"?1:0);specialCorrect=score===2;
+ const f=document.getElementById("specialFeedback");f.textContent=specialCorrect?"Excellent! 2/2 – Well done!":"You got "+score+"/2. Have another go!";
+ f.style.color=specialCorrect?"#26834e":"#bd6868";
+ document.getElementById("finishButton").disabled=!specialCorrect;
 }
+function finish(){document.getElementById("specialFeedback").textContent="Challenge completed! Well done! 🎉";document.getElementById("specialFeedback").style.color="#26834e"}
 render();
 </script>
 </body>
